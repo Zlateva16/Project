@@ -1,0 +1,56 @@
+﻿@{
+    ViewData["Title"] = "Админ Начало";
+}
+
+<h1>Администраторски панел</h1>
+
+<p class="lead">Обобщена информация:</p>
+
+<div class="row">
+    <!-- Брой потребители -->
+    <div class="col-md-3">
+        <div class="card text-white bg-primary mb-3">
+            <div class="card-body text-center">
+                <h5 class="card-title">Потребители</h5>
+                <h2>@ViewBag.UsersCount</h2>
+            </div>
+        </div>
+    </div>
+
+    <!-- Брой артикули оборудване -->
+    <div class="col-md-3">
+        <div class="card text-white bg-success mb-3">
+            <div class="card-body text-center">
+                <h5 class="card-title">Оборудване</h5>
+                <h2>@ViewBag.EquipmentCount</h2>
+            </div>
+        </div>
+    </div>
+
+    <!-- Брой заявки -->
+    <div class="col-md-3">
+        <div class="card text-white bg-warning mb-3">
+            <div class="card-body text-center">
+                <h5 class="card-title">Заявки</h5>
+                <h2>@ViewBag.RequestsCount</h2>
+            </div>
+        </div>
+    </div>
+
+    <!-- Брой заявки "В изчакване" -->
+    <div class="col-md-3">
+        <div class="card text-white bg-danger mb-3">
+            <div class="card-body text-center">
+                <h5 class="card-title">В изчакване</h5>
+                <h2>@ViewBag.PendingRequests</h2>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Бутоните за навигация -->
+<div class="mt-4">
+    <a asp-action="Users" class="btn btn-primary me-2">Потребители</a>
+    <a asp-controller="Equipment" asp-action="Index" class="btn btn-success me-2">Оборудване</a>
+    <a asp-action="Requests" class="btn btn-warning">Заявки</a>
+</div>

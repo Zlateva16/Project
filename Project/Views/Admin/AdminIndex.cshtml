@@ -1,0 +1,46 @@
+﻿@{
+    ViewData["Title"] = "Админ Начало";
+}
+
+<h1>Администраторски панел</h1>
+
+<div class="row">
+    <div class="col-md-3">
+        <div class="card text-white bg-primary mb-3">
+            <div class="card-body">
+                <h5 class="card-title">Потребители</h5>
+                <p class="card-text">@ViewBag.UsersCount</p>
+            </div>
+        </div>
+    </div>
+    <div class="col-md-3">
+        <div class="card text-white bg-success mb-3">
+            <div class="card-body">
+                <h5 class="card-title">Оборудване</h5>
+                <p class="card-text">@ViewBag.EquipmentCount</p>
+            </div>
+        </div>
+    </div>
+    <div class="col-md-3">
+        <div class="card text-white bg-warning mb-3">
+            <div class="card-body">
+                <h5 class="card-title">Заявки</h5>
+                <p class="card-text">@ViewBag.RequestsCount</p>
+            </div>
+        </div>
+    </div>
+    <div class="col-md-3">
+        <div class="card text-white bg-danger mb-3">
+            <div class="card-body">
+                <h5 class="card-title">В изчакване</h5>
+                <p class="card-text">@ViewBag.PendingRequests</p>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="mt-3">
+    <a asp-controller="Admin" asp-action="Users" class="btn btn-primary">Потребители</a>
+    <a asp-controller="Admin" asp-action="Equipment" class="btn btn-success">Оборудване</a>
+    <a asp-controller="Admin" asp-action="Requests" class="btn btn-warning">Заявки</a>
+</div>

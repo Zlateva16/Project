@@ -1,0 +1,16 @@
+﻿@model Project.Models.Equipment
+@{
+    ViewData["Title"] = "Изтриване на оборудване";
+}
+
+<h2>@ViewData["Title"]</h2>
+
+<div class="alert alert-warning">
+    Сигурни ли сте, че искате да изтриете оборудването: <strong>@Model.Name</strong>?
+</div>
+
+<form asp-action="Delete" method="post">
+    <input type="hidden" asp-for="Id" />
+    <button type="submit" class="btn btn-danger">Да, изтрий</button>
+    <a asp-action="Index" class="btn btn-secondary">Отказ</a>
+</form>

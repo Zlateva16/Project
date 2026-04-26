@@ -1,0 +1,51 @@
+﻿@model Project.Models.Equipment
+
+@{
+    ViewData["Title"] = "Добавяне на оборудване";
+}
+
+<h2>@ViewData["Title"]</h2>
+
+<form asp-action="Create" method="post">
+    <div class="form-group mb-3">
+        <label>Име</label>
+        <input asp-for="Name" class="form-control" maxlength="64" />
+        <span asp-validation-for="Name" class="text-danger"></span>
+    </div>
+
+    <div class="form-group mb-3">
+        <label>Кратко описание</label>
+        <textarea asp-for="ShortDescription" class="form-control" maxlength="255"></textarea>
+        <span asp-validation-for="ShortDescription" class="text-danger"></span>
+    </div>
+
+    <div class="form-group mb-3">
+        <label>Наличност</label>
+        <input asp-for="QuantityAvailable" class="form-control" type="number" min="0" />
+        <span asp-validation-for="QuantityAvailable" class="text-danger"></span>
+    </div>
+
+    <div class="form-group mb-3">
+        <label>Снимка (URL)</label>
+        <input asp-for="ImageUrl" class="form-control" />
+        <span asp-validation-for="ImageUrl" class="text-danger"></span>
+    </div>
+
+    <div class="form-group mb-3">
+        <label>Състояние</label>
+        <select name="Condition" class="form-control">
+            <option value="ново">ново</option>
+            <option value="използвано">използвано</option>
+            <option value="за ремонт">за ремонт</option>
+        </select>
+    </div>
+
+    <button type="submit" class="btn btn-success">Запази</button>
+    <a asp-action="Index" class="btn btn-secondary">Отказ</a>
+</form>
+
+@section Scripts {
+    @{
+        await Html.RenderPartialAsync("_ValidationScriptsPartial");
+    }
+}

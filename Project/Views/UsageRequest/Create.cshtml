@@ -1,0 +1,43 @@
+﻿@model Project.Models.UsageRequest
+
+@{
+    ViewData["Title"] = "Създай заявка";
+    var equipmentList = ViewBag.Equipment as List<Project.Models.Equipment>;
+}
+
+<h2>Създай заявка</h2>
+
+<form asp-action="Create" method="post">
+    <div class="mb-3">
+        <label for="comment" class="form-label">Коментар</label>
+        <input type="text" name="comment" id="comment" class="form-control" />
+    </div>
+
+    <h4>Изберете оборудване и количество</h4>
+    <table class="table">
+        <thead>
+            <tr>
+                <th>Избор</th>
+                <th>Име</th>
+                <th>Количество</th>
+            </tr>
+        </thead>
+        <tbody>
+            @for (int i = 0; i < equipmentList.Count; i++)
+            {
+                <tr>
+                    <td>
+                        <input type="checkbox" name="equipmentIds" value="@equipmentList[i].Id" />
+                    </td>
+                    <td>@equipmentList[i].Name</td>
+                    <td>
+                        <input type="number" name="quantities" min="1" value="1" class="form-control" style="width:80px" />
+                    </td>
+                </tr>
+            }
+        </tbody>
+    </table>
+
+    <button type="submit" class="btn btn-success">Създай заявка</button>
+    <a asp-action="MyRequests" class="btn btn-secondary">Отказ</a>
+</form>

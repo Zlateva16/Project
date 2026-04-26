@@ -1,0 +1,49 @@
+﻿@model List<Project.Controllers.RequestViewModel>
+@{
+    ViewData["Title"] = "Заявки";
+}
+
+<h2>Списък със заявки</h2>
+
+<table class="table table-bordered table-striped">
+    <thead>
+        <tr>
+            <th>ID</th>
+            <th>Потребител</th>
+            <th>Статус</th>
+            <th>Коментар</th>
+            <th>Артикули</th>
+            <th>Действия</th>
+        </tr>
+    </thead>
+    <tbody>
+        @foreach (var request in Model)
+        {
+            <tr>
+                <td>@request.Id</td>
+                <td>@request.UserName</td>
+                <td>@request.Status</td>
+                <td>@request.Comment</td>
+                <td>
+                    <ul>
+                        @foreach (var item in request.RentalItems)
+                        {
+                            <li>@item.Equipment?.Name ?? "Unknown" - Количество: @item.RequestedQuantity</li>
+                        }
+                    </ul>
+                </td>
+                <td>
+                    <form asp-action="ChangeStatus" method="post">
+                        <input type="hidden" name="id" value="@request.Id" />
+                        <select name="status" class="form-select mb-1">
+                            <option value="В изчакване" selected="@((request.Status=="В изчакване")? "selected": "")">В изчакване</option>
+                            <option value="Одобрена" selected="@((request.Status=="Одобрена")? "selected": "")">Одобрена</option>
+                            <option value="Отказана" selected="@((request.Status=="Отказана")? "selected": "")">Отказана</option>
+                        </select>
+                        <button type="submit" class="btn btn-primary btn-sm">Промени статус</button>
+                    </form>
+                </td>
+            </tr>
+        }
+    </tbody>
+</table>

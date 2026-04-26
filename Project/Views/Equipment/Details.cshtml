@@ -1,0 +1,14 @@
+﻿@model Project.Models.Equipment
+@{
+    ViewData["Title"] = "Детайли на оборудване";
+}
+
+<h1>Детайли на оборудване</h1>
+
+<div>
+    <h4>@Model.Name</h4>
+    <p>@Model.ShortDescription</p>
+    <p><strong>Количество:</strong> @Model.QuantityAvailable</p>
+</div>
+
+<a asp-action="Index" class="btn btn-secondary">Обратно към списъка</a>
